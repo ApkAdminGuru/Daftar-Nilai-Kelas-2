@@ -32,18 +32,18 @@ thead .sticky-n{background:#ECECEF;z-index:3}
 #toast{position:fixed;right:20px;bottom:20px;z-index:99;display:none;padding:12px 18px;border-radius:8px;color:#fff;background:var(--ink)}
 #toast.err{background:#B42318}
 .spin{display:none;position:fixed;inset:0;background:rgba(255,255,255,.7);z-index:98;align-items:center;justify-content:center}
-#login{max-width:520px;width:92%;margin:9vh auto;padding:38px 42px;text-align:center;border-radius:16px;box-shadow:0 10px 35px rgba(0,0,0,.12)}
-#login h4{font-size:1.9rem;font-weight:800;letter-spacing:.5px;margin-top:18px!important}
-#login p{font-size:1.05rem!important;margin-bottom:22px}
-#login .form-control{padding:.85rem 1rem;font-size:1.05rem;border-radius:10px}
-#login .btn{padding:.8rem 1rem;font-size:1.1rem;font-weight:600;border-radius:10px}
-#login .d-grid{gap:.8rem!important;margin-top:6px}
-#login img{width:190px;border-radius:50%}
+#login{max-width:380px;width:92%;margin:4vh auto 0;padding:22px 26px;text-align:center;border-radius:16px;box-shadow:0 10px 35px rgba(0,0,0,.12)}
+#login h4{font-size:1.35rem;font-weight:800;letter-spacing:.3px;margin-top:8px!important}
+#login p{font-size:.85rem!important;margin-bottom:14px}
+#login .form-control{padding:.5rem .8rem;font-size:.95rem;border-radius:8px}
+#login .btn{padding:.5rem .8rem;font-size:.95rem;font-weight:600;border-radius:8px}
+#login .d-grid{gap:.5rem!important;margin-top:4px}
+#login img{width:96px;border-radius:50%}
 .foot{margin-top:auto;padding-top:36px;text-align:center;font-size:.78rem;color:#777}
 @media(max-width:900px){#side{position:static;width:auto;flex-direction:row;flex-wrap:wrap}.brand{width:100%}main{margin-left:0;padding:14px}}
 .fs-btn{position:fixed;top:12px;right:16px;z-index:100;display:flex;align-items:center;gap:6px;background:var(--red);color:#fff;border:1px solid var(--red-d);border-radius:8px;padding:7px 13px;font-size:13px;font-weight:600;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2)}
 .fs-btn:hover{background:var(--red-d)}
-.login-copy{display:block;position:fixed;left:0;right:0;bottom:14px;text-align:center;font-size:.8rem;color:#777}
+.login-copy{display:block;position:static;margin:14px 0;text-align:center;font-size:.8rem;color:#777}
 #app:not([hidden]) ~ .login-copy{display:none}
 .foot b{color:#444}
 @media print{.fs-btn,.login-copy,.foot{display:none!important}}
@@ -58,7 +58,7 @@ thead .sticky-n{background:#ECECEF;z-index:3}
   <p class="text-muted small">SD Negeri 1 Lelateng · Masuk untuk mengelola nilai Kelas 2</p>
   <input id="em" type="email" class="form-control mb-2" placeholder="Email">
   <input id="pw" type="password" class="form-control mb-3" placeholder="Kata sandi (min. 6 karakter)">
-  <div class="d-grid gap-2"><button class="btn btn-red" id="btnIn">Masuk</button><button class="btn btn-outline-secondary" id="btnUp">Daftar akun baru</button></div>
+  <div class="d-grid gap-2"><button class="btn btn-red" id="btnIn">Masuk</button></div>
 </div>
 
 <div id="app" hidden>
@@ -176,8 +176,6 @@ async function run(fn){$('spin').style.display='flex';try{return await fn();}cat
 
 /* ---------- Auth ---------- */
 $('btnIn').onclick=()=>run(async()=>{await q(sb.auth.signInWithPassword({email:$('em').value.trim(),password:$('pw').value}));boot();});
-$('btnUp').onclick=()=>run(async()=>{const d=await q(sb.auth.signUp({email:$('em').value.trim(),password:$('pw').value}));
-  if(d.session)boot();else toast('Akun dibuat. Cek email untuk konfirmasi, lalu masuk.');});
 $('btnOut').onclick=async()=>{await sb.auth.signOut();location.reload();};
 async function boot(){
   const {data:{session}}=await sb.auth.getSession();if(!session)return;
