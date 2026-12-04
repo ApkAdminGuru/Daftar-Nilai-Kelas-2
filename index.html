@@ -71,7 +71,7 @@ thead .sticky-n{background:#ECECEF;z-index:3}
   <button class="nav-b" data-p="sis">Data Murid</button>
   <button class="nav-b" data-p="tp">Tujuan Pembelajaran</button>
   <button class="nav-b" data-p="nilai">Input &amp; Olah Nilai</button>
-  <button class="nav-b" data-p="rekap">Rekap E-Rapor</button>
+  <button class="nav-b" data-p="rekap">Hasil Olah Nilai</button>
   <button class="nav-b mt-auto" id="btnOut">Keluar</button>
 </nav>
 <main>
@@ -130,7 +130,7 @@ thead .sticky-n{background:#ECECEF;z-index:3}
 <div class="box"><div class="d-flex flex-wrap gap-2 align-items-center mb-3"><button class="btn btn-outline-secondary" id="btnRegen">Buat ulang semua deskripsi</button><button class="btn btn-red" id="btnSaveNilai">Simpan nilai</button><button class="btn btn-outline-secondary" id="btnTplNilai">Unduh templat Excel</button><button class="btn btn-outline-secondary" id="btnUpNilai">Unggah nilai (Excel)</button><button class="btn btn-outline-secondary" id="btnLJK">Koreksi foto lembar jawaban</button><input type="file" id="fileNilai" accept=".xlsx,.xls,.csv" style="display:none"><span class="text-muted small" id="bwInfo"></span></div><div id="nilaiBox"></div></div>
 </section>
 
-<section id="p-rekap"><h1 class="pg">Rekap Siap E-Rapor</h1><p class="sub">Salin tabel lalu tempel ke template Excel E-Rapor, atau unduh CSV.</p>
+<section id="p-rekap"><h1 class="pg">Hasil Olah Nilai</h1><p class="sub">Salin tabel lalu tempel ke template Excel E-Rapor, atau unduh CSV.</p>
   <div class="box"><div class="d-flex flex-wrap gap-2 align-items-center mb-3"><button class="btn btn-red" id="btnCopy">Salin Tabel</button><button class="btn btn-outline-secondary" id="btnCsv">Download CSV</button><button class="btn btn-outline-secondary" id="btnDocx">Download Daftar Nilai (Word)</button>
   <div class="form-check ms-2"><input class="form-check-input" type="checkbox" id="chkHead"><label class="form-check-label" for="chkHead">Sertakan judul kolom</label></div></div>
   <div class="tw"><table class="table table-sm align-middle"><thead><tr><th>No Absen</th><th>Nama Murid</th><th>Nilai Akhir</th><th>Capaian Tertinggi</th><th>Capaian Terendah</th></tr></thead><tbody id="rkBody"></tbody></table></div></div>
@@ -202,7 +202,7 @@ async function loadKelas(){
 function labels(){
   $('tpHead').textContent='Tujuan Pembelajaran – '+mp();
   document.querySelector('#p-nilai .pg').textContent='Input & Olah Nilai – '+mp();
-  document.querySelector('#p-rekap .pg').textContent='Rekap Nilai – '+mp();
+  document.querySelector('#p-rekap .pg').textContent='Hasil Olah Nilai – '+mp();
   if($('ljkPanel').style.display!=='none'){ljkFillTargets();ljkLoadKey();}
 }
 
